@@ -194,9 +194,9 @@ print(b.hostagent_virtual_host)
   fi
   local v
   for v in "$vhost" "$hvhost"; do
-    rabbitmqctl list_vhosts -q | grep -qx "$v" || rabbitmqctl add_vhost "$v"
+    grep -qx "$v" < <(rabbitmqctl list_vhosts -q) || rabbitmqctl add_vhost "$v"
   done
-  if rabbitmqctl list_users -q | cut -f1 | grep -qx "$user"; then
+  if grep -qx "$user" < <(rabbitmqctl list_users -q | cut -f1); then
     rabbitmqctl change_password "$user" "$password"
   else
     rabbitmqctl add_user "$user" "$password"
@@ -310,7 +310,7 @@ SQL
 
 run_first_time_setup() {
   local db_exists=false
-  if runuser -u postgres -- psql -lqt 2>/dev/null | cut -d \| -f 1 | grep -qw landscape-standalone-main; then
+  if grep -qw landscape-standalone-main < <(runuser -u postgres -- psql -lqt 2>/dev/null | cut -d \| -f 1); then
     db_exists=true
   fi
 

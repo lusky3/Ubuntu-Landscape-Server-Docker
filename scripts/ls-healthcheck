@@ -4,7 +4,7 @@
 set -euo pipefail
 
 status=$(supervisorctl -c /etc/supervisor/supervisord.conf status || true)
-if [ -z "$status" ] || grep -v ' RUNNING' <<<"$status" | grep -q .; then
+if [ -z "$status" ] || grep -qv ' RUNNING' <<<"$status"; then
   echo "unhealthy: $(grep -v ' RUNNING' <<<"$status" | head -3)" >&2
   exit 1
 fi

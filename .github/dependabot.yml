@@ -21,6 +21,6 @@ updates:
       - "docker"
     ignore:
       # The Landscape PPA / quickstart only supports the pinned Ubuntu LTS
-      # series (a 25.10 base fails: the PPA has no "questing" release), and
-      # update-base-image.yml already tracks point releases of that tag.
+      # series (a 25.10 base fails: the PPA has no "questing" release). The
+      # 24.04 tag is rolling, so rebuilds pick up point releases.
       - dependency-name: "ubuntu"

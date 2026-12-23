@@ -16,7 +16,7 @@ echo ""
 echo "Client Registration Status:"
 REGISTERED=$(docker exec landscape-client landscape-config --is-registered 2>&1)
 echo "$REGISTERED"
-if ! echo "$REGISTERED" | grep -q "True"; then
+if ! grep -q "True" <<<"$REGISTERED"; then
   echo "FAILED: client is not registered"
   FAILURES=$((FAILURES + 1))
 fi

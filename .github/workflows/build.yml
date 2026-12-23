@@ -143,7 +143,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Notify Discord
-        uses: sarisia/actions-status-discord@eb045afee445dc055c18d3d90bd0f244fd062708  # v1
+        uses: sarisia/actions-status-discord@6503b7955d5dbd166d3800b17ebdb5e0cb965443  # v1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           title: "🚀 Server image published"
